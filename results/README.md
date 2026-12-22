@@ -1,5 +1,7 @@
 # Results and denominators
 
+For an English summary of the headline tables, see [RESULTS.md](RESULTS.md).
+
 ## [Experiment 1 · Verification methods](revision17_final_with_limits.md)
 
 [Aggregate JSON](revision17_final.json) · [Error heatmap](revision17_heatmap.svg) · [Study design](revision17_execution.md) · [Power simulation](revision17_power.md)

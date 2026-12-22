@@ -11,7 +11,7 @@ This is a local sample of version 43. The original commit was 4f6fba99c808714345
 | web/etf-charts.mjs | d31a3cbaf34a6e0e5c623d698aec95442354c7bfaea6c317ef4908f2320fe445 | Adapted for the sample edition |
 | web/etf-snapshot.mjs | 45d741317fdb6a956dafdfefb03059b2d1a8720bafb15192aac8dc4400c72e22 | Adapted for the sample edition |
 | web/fundaagent-mark.png | c8e5d301f80c2d50b83e6df0993ec84cbc82fb3aef9b7d4220667791ece031ba | Unchanged |
-| web/index.html | 6ed7e88844eb2dcd4763de225dc18f2b9bf5efdc04c0f587f087ed658c0a5ba6 | Adapted for the sample edition |
+| web/index.html | 6ed7e88844eb2dcd4763de225dc18f2b9bf5efdc04c0f587f087ed658c0a5ba6 | Updated title and experience in the local site source (SHA-256 9084d5589d425f108ac07996d27dafa0fdfc07ce4649b47ec02e521c3f6f9c7f). Sample edition SHA-256 b459ded6dd2b20572b7100e8b4d814943c0cb0ffbeb4c57d414edd3355a42b87. |
 | web/research-translation.mjs | 5be375a8f517c3fb93e21e8f5c21a06b5ff7c73732039af8140412560cc0b32e | Line endings |
 | web/site.css | fc5d9a9316071bac742ea0fa2e11e176f7c5803b1af8b1d1f31abfe2f281cb08 | Adapted for the sample edition |
 | web/site.js | eadb93b12fb573cfc41d892cf22905fd4f7d05c157f61e3701d23243d7992e96 | Adapted for the sample edition |
