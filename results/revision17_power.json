@@ -1,0 +1,92 @@
+{
+  "archive_sha256": {
+    "r15/comparison/paired_predictions.csv": "dc2c5df6ef49f1225a58e3b04905f29d770301f0787f7da30cbb9e922c9bdf01",
+    "r9/cases/answer_only_challenge.jsonl": "6514930b24c73cc1f5d7fccd3b3d93d5e41d56ee7e467e21cc4428b4c8ef9ac6"
+  },
+  "bootstrap_draws": 1000,
+  "ci95": "paired company percentile, linear interpolation",
+  "code": "7730e811f4f0ace278bbe42e238b9411d8a1b141",
+  "combined": {
+    "component_counts": {
+      "H1_M3": 357,
+      "H1_M4": 472,
+      "H2_M3": 960,
+      "H2_M4": 1000,
+      "H3_control": 248,
+      "H3_error": 1000,
+      "H3_tokens": 1000
+    },
+    "design_sha256": "5405b27d182c3ec38747748fbf5921087947d56fe760550398db853165642437",
+    "distinct_inputs": 445,
+    "errors": 264,
+    "fallback_issuer_slots": 10170,
+    "fallback_packet_slots": 43371,
+    "issuer_slots": 38000,
+    "issuers": 38,
+    "outer_runs": 1000,
+    "packet_slots": 183000,
+    "paired_controls": 184,
+    "support_counts": {
+      "H1": 287,
+      "H2": 960,
+      "H3": 248
+    },
+    "support_probability": {
+      "H1": 0.287,
+      "H2": 0.96,
+      "H3": 0.248
+    }
+  },
+  "design_sha256": "82b886a134385afaedaf5360ca6b83cfdc59cb47217cb89643cee33c255e4947",
+  "dev_S2": {
+    "Metric": 106,
+    "Period": 101,
+    "controls": 136,
+    "errors": 207,
+    "issuers": 29
+  },
+  "diagnostic": "f29be3b7f185b1433777cfc620a58fd504b06e54",
+  "limitations": "仅为给定开发经验分布和设计下的支持频率，不是实测盲测表现或普适功效。开发公司只有 29 家，重抽不能生成开发中未出现的失误，后备抽取可能削弱公司内相关性。0/1000 或 1000/1000 不表示不可能或必然。",
+  "method": "以目标公司及其每包的错误类型和对照结构为条件。每家均匀有放回抽一个开发公司，再在该公司有放回抽覆盖所需类型的完整配对。若缺型，该目标公司的缺型题包共用一个能覆盖全部缺型的随机后备公司。各方法和 token 同抽，跨题共用输入的判定复用且成本只计一次。每轮按目标公司分组，以 R16 相同的固定种子重抽并联合判定。",
+  "model": null,
+  "model_calls": 0,
+  "numpy": "2.3.5",
+  "outer_draws": 1000,
+  "primary": {
+    "component_counts": {
+      "H1_M3": 26,
+      "H1_M4": 41,
+      "H2_M3": 958,
+      "H2_M4": 1000,
+      "H3_control": 244,
+      "H3_error": 1000,
+      "H3_tokens": 1000
+    },
+    "design_sha256": "8e50161f698c57b61054ea0ad719d5e265147e5caf1d11290b3fddcdd633560b",
+    "distinct_inputs": 98,
+    "errors": 56,
+    "fallback_issuer_slots": 5798,
+    "fallback_packet_slots": 8912,
+    "issuer_slots": 26000,
+    "issuers": 26,
+    "outer_runs": 1000,
+    "packet_slots": 42000,
+    "paired_controls": 42,
+    "support_counts": {
+      "H1": 11,
+      "H2": 958,
+      "H3": 244
+    },
+    "support_probability": {
+      "H1": 0.011,
+      "H2": 0.958,
+      "H3": 0.244
+    }
+  },
+  "prompt": null,
+  "protocol": "a8efe50596bab65b743adc06b6bab8b7e5e15501",
+  "python": "3.12.14",
+  "script_sha256": "4ac1bbdf5a34fdace8e410a09d711526395b2969ac51237a05989b681164f29b",
+  "seed": 2417,
+  "utc": "2026-12-19T15:16:02.052202+00:00"
+}

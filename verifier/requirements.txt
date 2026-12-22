@@ -1,0 +1,11 @@
+# Python 3.12. Local CPU tests and inference.
+numpy==2.2.6
+sentencepiece==0.2.1
+torch==2.9.1
+transformers==4.57.3
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+safetensors==0.8.0
+protobuf==6.33.2
+matplotlib==3.10.8
+requests>=2.32,<3

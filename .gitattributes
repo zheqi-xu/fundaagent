@@ -1,0 +1,3 @@
+# Preserve reviewed bytes and frozen file checksums across platforms.
+* -text
+*.png binary

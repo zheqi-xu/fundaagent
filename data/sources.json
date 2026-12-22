@@ -1,0 +1,95 @@
+{
+  "datasets": {
+    "fb": {
+      "branch": "main",
+      "files": {
+        "fb.jsonl": {
+          "path": "data/financebench_open_source.jsonl",
+          "sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+        },
+        "reports.jsonl": {
+          "path": "data/financebench_document_information.jsonl",
+          "sha256": "1c69127783879de8cdadb159d2181f39bc3123b8e0ebf74031c3969d69189575"
+        }
+      },
+      "repository": "patronus-ai/financebench",
+      "tree": "cc39aeb4afdf33909ee1412188bf89035950c2eb"
+    },
+    "fin": {
+      "branch": "main",
+      "files": {
+        "fin_dev.json": {
+          "path": "dataset/dev.json",
+          "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+        },
+        "fin_test.json": {
+          "path": "dataset/test.json",
+          "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+        },
+        "fin_train.json": {
+          "path": "dataset/train.json",
+          "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+        }
+      },
+      "repository": "czyssrs/FinQA",
+      "tree": "0f16e2867befa6840783e58be38c9efb9229d742"
+    },
+    "tat": {
+      "branch": "master",
+      "files": {
+        "tat_dev.json": {
+          "path": "dataset_raw/tatqa_dataset_dev.json",
+          "sha256": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5"
+        },
+        "tat_test.json": {
+          "path": "dataset_raw/tatqa_dataset_test.json",
+          "sha256": "6efcf044cedeba3661eb70b1b93595673fd3f3dfcc1f78288ec5115682e7a96c"
+        },
+        "tat_test_gold.json": {
+          "path": "dataset_raw/tatqa_dataset_test_gold.json",
+          "sha256": "c4d08418359c1d76468dec420ee748a37f48c06b63cb8ec2766f19d5d314b597"
+        },
+        "tat_train.json": {
+          "path": "dataset_raw/tatqa_dataset_train.json",
+          "sha256": "2df6e722cdbaaa37efcbfb280f5c9a15be29a6ec18f618ef936fe63cc6d07c69"
+        }
+      },
+      "repository": "NExTplusplus/TAT-QA",
+      "tree": "870accc41953dcde885aabeb963d94aabdc0fbc3"
+    }
+  },
+  "s1": {
+    "development": "0753efb2dcaa77d6969c05d9c46433ff89f81da5abb9af0a2d1ba9f302c22038",
+    "holdout": "c4680d8f5a895d115474536693e41c950d1ae76d26306604c00c15d9fdf90b03"
+  },
+  "s2": {
+    "combined": {
+      "companies": 100,
+      "ids_sha256": "79afd48b4606cf5fbde4d66e87d46b817a86b4e31d2aae0820f40acb39692b78",
+      "jsonl_sha256": "df6561f4dad43473cfd9c563a506cdf46112c403e8238824d083f85731a4e300",
+      "questions": 1127
+    },
+    "extension": {
+      "companies": 99,
+      "ids_sha256": "3999e5c0834672737fabfe0fa51f2825e0fde237413fe79de061a7347dbf8f6c",
+      "jsonl_sha256": "06f27dc729b61239be4da7d6dbe0b733698861a841d78705fd643294d5c5501d",
+      "questions": 827
+    },
+    "primary": {
+      "companies": 100,
+      "ids_sha256": "0c3814203be660e9d2c8e9c39e000ce21b959233f3afd949021393e205eb66d9",
+      "jsonl_sha256": "7e0dddd277305621425b669db12fc0ccde50212a859865a67928f40d8e9430bf",
+      "questions": 300
+    }
+  },
+  "versions": {
+    "cp1b.py": "45a5dca9bf194e61f464f2cb6ed8696beb60c3461515830fa90cf896ad7062be",
+    "download.py": "df8ac6e95b2fe6b72177f41f217da2218c782fe9e5fa2fd07f4073f21a424c73",
+    "eligibility.py": "de0bd94a5324277a6d623f6baca90867bcb7249c3c3d51083de3d58406213573",
+    "freeze.py": "2052c7fce5184d503c4cc82a00c06e01d521f63fb44193ef4bbb0b465e41ad42",
+    "linkage.py": "6df6034e2271b59086bd858be371d3495d1c8c3d704b1b964538e541cb7f7f24",
+    "pilot.py": "ef4d943244bbd9a0720a7fe6d9d2b971a30fe88812bb07942c374116b2488a5c",
+    "results/cp1_summary.json": "37b248fe4de1301576cb57ffe9b283e36e57bd77a17d916e95e8d71b72242fb6",
+    "results/revision11_seal.json": "7622b897a2051e8b6fab98419f3228d6247d9d77f3e729049a4daa2bbf1d8734"
+  }
+}

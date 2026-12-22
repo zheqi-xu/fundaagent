@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en" data-source-mode="sample">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore FundaAgent’s equity research workflow, system architecture, and an Apple case with source-linked SEC evidence.">
+<title>FundaAgent | Equity Research Workbench</title>
+<link rel="icon" type="image/png" href="./fundaagent-mark.png">
+<link rel="stylesheet" href="./workbench.css">
+<link rel="stylesheet" href="./site.css">
+<script type="module" src="./site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+<header class="masthead">
+  <p class="masthead-name"><img class="masthead-icon" src="./fundaagent-mark.png" alt="" width="44" height="44">FundaAgent</p>
+  <a class="mobile-menu" href="#workbench-nav">Browse all views</a>
+  <nav id="workbench-nav" aria-label="Workbench">
+    <a href="#research-overview" class="nav-button" aria-current="page">Overview</a>
+    <a href="#research" class="nav-button">Research</a>
+    <a href="#system-architecture" class="nav-button">Architecture</a>
+    <details class="nav-menu">
+      <summary class="nav-button">Workbench</summary>
+      <div class="nav-panel">
+        <div>
+          <p class="nav-group">Market Monitor</p>
+          <a href="#market-brief" class="nav-button">Market Brief</a>
+          <a href="#trending-topics" class="nav-button">Trending Topics</a>
+        </div>
+        <div>
+          <p class="nav-group">Fundamental Research</p>
+          <a href="#research-search" class="nav-button">Research Search</a>
+          <a href="#financial-data" class="nav-button">Financial Data</a>
+        </div>
+        <div>
+          <p class="nav-group">Technical Analysis</p>
+          <a href="#liquidity-screen" class="nav-button">Liquidity Screen</a>
+          <a href="#etf-flow-monitor" class="nav-button">ETF Flow Monitor</a>
+        </div>
+        <div>
+          <p class="nav-group">Stock Tracking</p>
+          <a href="#watchlist-scan" class="nav-button">Watchlist Scan</a>
+          <a href="#new-mentions" class="nav-button">New Mentions</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+</header>
+<div class="surface">
+<div class="topbar"><span class="breadcrumb">Equity Research Workbench · Sample edition</span></div>
+  <main id="content">
+    <section id="research-overview" data-view>
+      <section class="pitch" aria-labelledby="pitch-title">
+        <div class="pitch-copy">
+        <p class="pitch-eyebrow">APPLIED AI RESEARCH &middot; MULTI-AGENT SYSTEMS &middot; FINANCIAL RAG</p>
+        <p class="pitch-title" id="pitch-title">An AI agent for equity research you can verify</p>
+        <p class="pitch-lead">How can AI agents produce financial research that is accurate, traceable, and supported by sufficient evidence?</p>
+        <p class="pitch-lead">To explore this question, I built FundaAgent, a multi-agent research system, and a Private Research Knowledge Base that powers its hybrid retrieval, cross-document analysis, and evidence verification.</p>
+        <p class="pitch-credit"><strong>Zheqi Xu</strong> &middot; AI Agent System Lead &amp; Equity Research Analyst<br>
+          Designer and developer of FundaAgent and the Private Research Knowledge Base</p>
+        <div class="pitch-actions">
+          <button class="primary pitch-primary" type="button" data-demo-focus>Explore the demo</button>
+          <a class="pitch-link" href="#system-architecture">How it works</a>
+          <a class="pitch-link study-entry" href="#research">View experiments</a>
+        </div>
+        </div>
+        <aside class="pitch-proof" aria-labelledby="pitch-proof-title">
+          <p class="pitch-proof-label" id="pitch-proof-title">From claim to source</p>
+          <p class="pitch-proof-meta"><strong>Apple Inc.</strong><span>FY2026 Form 10-K</span><span>Revenue USD 478.83 bn, +15.1% YoY</span></p>
+          <dl class="pitch-proof-chain">
+            <div><dt>Claim</dt><dd><strong>iPhone drove most of the sales increase.</strong> It added USD 44.51 bn, about 71% of the rise in total revenue. <a class="citation" href="#evidence-sales" data-citation="sales" aria-label="Source 1, net sales by category">[1]</a></dd></div>
+            <div><dt>Evidence</dt><dd>iPhone net sales increased from USD 209.59 bn to USD 254.10 bn.</dd></div>
+            <div><dt>Source</dt><dd>Form 10-K, Item 7, p. 26 · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=iPhone%20net%20sales%20increased%20during%202026" target="_blank" rel="noopener noreferrer">Open on SEC EDGAR</a></dd></div>
+          </dl>
+        </aside>
+      </section>
+      <section class="panel content-panel pitch-eval" aria-labelledby="pitch-eval-title">
+        <div class="pitch-steps-head"><h2 id="pitch-eval-title">Evaluation</h2><a href="#research">View the experiments</a></div>
+        <p class="pitch-eval-lead">Two pre-registered experiments on sealed test sets built from FinQA, FinanceBench and cross-document filings.</p>
+        <dl class="pitch-metrics pitch-metrics-4">
+          <div><dt>Deterministic verifier</dt><dd><strong>0 / 264</strong><span>Propagated errors released. LLM judges released 10 and 14.</span></dd></div>
+          <div><dt>Figure named in claim</dt><dd><strong>10 → 0</strong><span>Errors an LLM judge let through once the claim named its figure (14 → 0 with a checklist).</span></dd></div>
+          <div><dt>Verification cascade</dt><dd><strong>49.2%</strong><span>Token saving, with 87.5% of correct claims still released.</span></dd></div>
+          <div><dt>Fine-tuned verifier</dt><dd><strong>+14.3 pp</strong><span>Ranking accuracy gained from true over mismatched evidence (DeBERTa-v3).</span></dd></div>
+        </dl>
+      </section>
+<header class="intro"><h1 tabindex="-1">Research Overview</h1><p>Explore the Apple (AAPL) and Meta (META) public filings. Research notes and market dashboards use fictional samples.</p></header>
+      <form class="panel query-form company-picker" aria-label="Company research"><div class="query-fields"><label><span class="query-field-label">Stock ticker</span><input type="text" name="ticker" value="AAPL" placeholder="e.g. AAPL or META" autocomplete="off" spellcheck="false" maxlength="24" pattern="[A-Za-z0-9.\^:\/_\-]+" required></label><label><span class="query-field-label">Research end date (optional)</span><input type="text" name="end" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value=""></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Search Research</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <article class="panel case-hero" data-apple-case>
+        <p class="case-meta"><strong>Apple Inc.</strong><span>NASDAQ: AAPL</span><span>FY2026 Form 10-K</span></p>
+        <h2>What drove changes in Apple’s revenue, net income, and gross margin?</h2>
+        <p>Fiscal year ended September 26, 2026. Filed November 3, 2026.</p>
+        <dl class="figures">
+          <div><dt>Revenue</dt><dd><strong>USD 478.83 bn</strong><span>+15.1% YoY</span></dd></div>
+          <div><dt>Net income</dt><dd><strong>USD 132.18 bn</strong><span>+18.0% YoY</span></dd></div>
+          <div><dt>Gross margin</dt><dd><strong>48.8%</strong><span>+190 bps YoY</span></dd></div>
+        </dl>
+      </article>
+      <div class="case-analysis" data-apple-case>
+        <article class="panel case-conclusion">
+          <h2>Research Conclusion</h2>
+          <ol class="case-claims">
+            <li><strong>iPhone drove most of the sales increase.</strong> Sales of Pro models helped lift iPhone revenue by USD 44.51 bn, about 71% of the increase in total revenue. Advertising and cloud services contributed to Services growth. <a class="citation" href="#evidence-sales" data-citation="sales" aria-label="Source 1, net sales by category">[1]</a></li>
+            <li><strong>Higher operating income drove net income growth.</strong> Operating income rose USD 25.01 bn and net other income improved by USD 1.50 bn. Higher income tax expense offset USD 6.34 bn of those gains. <a class="citation" href="#evidence-income" data-citation="income" aria-label="Source 2, consolidated statements of operations">[2]</a></li>
+            <li><strong>Both Products and Services margins improved.</strong> Apple attributed the Products improvement to product mix and tariff refunds, partly offset by higher costs. A different Services mix helped lift the Services margin. <a class="citation" href="#evidence-margin" data-citation="margin" aria-label="Source 3, gross margin and management discussion">[3]</a></li>
+          </ol>
+        </article>
+        <aside class="panel case-evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Public Filing Evidence</h2>
+          <details id="evidence-sales" open>
+            <summary>[1] Revenue by category</summary>
+            <p>Form 10-K, Item 7, p. 26. iPhone net sales increased from USD 209.59 bn to USD 254.10 bn. Services rose from USD 109.16 bn to USD 123.30 bn.</p>
+            <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=iPhone%20net%20sales%20increased%20during%202026" target="_blank" rel="noopener noreferrer">Open revenue discussion on SEC EDGAR</a>
+          </details>
+          <details id="evidence-income">
+            <summary>[2] Consolidated income statement</summary>
+            <div class="case-table"><table>
+              <caption>Reported figures (USD millions)</caption>
+              <thead><tr><th scope="col">Metric</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead>
+              <tbody><tr><th scope="row">Revenue</th><td>416,161</td><td>478,834</td></tr>
+              <tr><th scope="row">Operating income</th><td>133,050</td><td>158,063</td></tr>
+              <tr><th scope="row">Net other income</th><td>−321</td><td>1,174</td></tr>
+              <tr><th scope="row">Income tax expense</th><td>20,719</td><td>27,062</td></tr>
+              <tr><th scope="row">Net income</th><td>112,010</td><td>132,175</td></tr></tbody>
+            </table></div>
+            <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=CONSOLIDATED%20STATEMENTS%20OF%20OPERATIONS-,(In%20millions" target="_blank" rel="noopener noreferrer">Open income statement on SEC EDGAR</a>
+          </details>
+          <details id="evidence-margin">
+            <summary>[3] Gross margin and management discussion</summary>
+            <div class="case-table"><table>
+              <caption>Apple’s reported gross margins</caption>
+              <thead><tr><th scope="col">Category</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead>
+              <tbody><tr><th scope="row">Products</th><td>36.8%</td><td>39.3%</td></tr>
+              <tr><th scope="row">Services</th><td>75.4%</td><td>76.2%</td></tr>
+              <tr><th scope="row">Consolidated</th><td>46.9%</td><td>48.8%</td></tr></tbody>
+            </table></div>
+            <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=Products%20and%20Services%20gross%20margin%20and%20gross%20margin%20percentage" target="_blank" rel="noopener noreferrer">Open gross margin discussion on SEC EDGAR</a>
+          </details>
+          <a class="filing-index" href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm" target="_blank" rel="noopener noreferrer">View the full filing record</a>
+        </aside>
+      </div>
+      <section class="panel content-panel case-tools" aria-labelledby="case-tools-title">
+        <h2 id="case-tools-title">Continue the Research</h2>
+        <div class="case-tool-grid">
+          <a class="case-tool" href="#financial-data" data-overview-tool="financial-data"><strong>Open Financial Data</strong><span>Look up the company’s reported figures.</span></a>
+          <a class="case-tool" href="#research-search" data-overview-tool="research-search"><strong>Open Research Search</strong><span>Refine the company keywords and date range.</span></a>
+        </div>
+      </section>
+      <section class="case-results" aria-labelledby="case-results-title">
+        <h2 id="case-results-title">Supporting Query Results</h2>
+        <article class="panel content-panel" aria-labelledby="overview-financial-title" data-apple-case>
+          <h3 id="overview-financial-title">Financial Data</h3>
+          <p>Apple Inc. · FY2026 Form 10-K · SEC EDGAR</p>
+          <div id="overview-financial-results"></div>
+        </article>
+        <article class="panel content-panel" id="overview-filing" aria-labelledby="overview-filing-title" hidden>
+          <h3 id="overview-filing-title">Financial Data</h3>
+          <p id="overview-filing-status" class="query-status" role="status"></p>
+          <div id="overview-filing-results"></div>
+        </article>
+        <article class="panel content-panel" aria-labelledby="overview-search-title" data-apple-case>
+          <h3 id="overview-search-title">Research Search</h3>
+          <p>Apple · November 2 through December 1, 2026 · SEC EDGAR</p>
+          <div class="overview-search-results" id="overview-search-results"></div>
+        </article>
+        <article class="panel content-panel" id="overview-research" aria-labelledby="overview-research-title">
+<h3 id="overview-research-title">Research notes</h3>
+          <p id="overview-bridge-scope">Apple · 2026-11-02 to 2026-12-01</p>
+          <p id="overview-bridge-status" role="status" class="query-status"></p>
+          <div class="overview-search-results" id="overview-bridge-results"></div>
+        </article>
+      </section>
+      <section class="panel content-panel pitch-steps" aria-labelledby="pitch-steps-title">
+        <div class="pitch-steps-head"><h2 id="pitch-steps-title">How retrieval works</h2><a href="#system-architecture">Full architecture</a></div>
+        <ol class="pitch-step-list">
+          <li><strong>Offline indexing</strong><span>Documents are parsed with layout-aware OCR, split into chunks, and tagged with source and date.</span><small>OCR · chunking · metadata</small></li>
+          <li><strong>Hybrid retrieval</strong><span>Keyword and vector search run together, so exact tickers and paraphrased questions both match.</span><small>Elasticsearch · BGE embeddings</small></li>
+          <li><strong>Reranking</strong><span>A reranker reorders the candidates and keeps the strongest passages.</span><small>BGE Reranker v2</small></li>
+          <li><strong>Evidence returned</strong><span>The server returns passages with their sources. The calling agent writes the answer.</span><small>MCP · no language model in the server</small></li>
+        </ol>
+      </section>
+      <section class="panel content-panel pitch-about" aria-labelledby="pitch-about-title">
+        <h2 id="pitch-about-title">About this project</h2>
+        <p>I spent eight years as a buy-side equity analyst. The slowest part of the job was never forming a view. It was finding the paragraph that proves it. FundaAgent is my attempt to make that step fast and checkable.</p>
+        <p class="pitch-credit">Zheqi Xu</p>
+      </section>
+      <template id="meta-filing-snapshot">
+        <p>Meta Platforms, Inc. · Form 10-Q · Quarter ended September 30, 2026 · Filed October 22, 2026</p>
+        <div class="case-table"><table>
+          <caption>Consolidated quarterly results (USD millions, except percentages)</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Q3 2025</th><th scope="col">Q3 2026</th><th scope="col">YoY change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Revenue</th><td>51,242</td><td>64,601</td><td>+26.1%</td></tr>
+            <tr><th scope="row">Cost of revenue</th><td>9,206</td><td>13,369</td><td>+45.2%</td></tr>
+            <tr><th scope="row">Operating income</th><td>20,535</td><td>12,988</td><td>−36.8%</td></tr>
+            <tr><th scope="row">Net income</th><td>2,709</td><td>9,860</td><td>+264.0%</td></tr>
+            <tr><th scope="row">Gross margin (calculated)</th><td>82.03%</td><td>79.31%</td><td>−273 bps</td></tr>
+          </tbody>
+        </table></div>
+        <p>Advertising drove revenue growth. A lower tax provision lifted net income despite lower operating income. Higher infrastructure costs drove the increase in cost of revenue. Gross margin equals revenue less cost of revenue, divided by revenue.</p>
+        <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm#:~:text=The%20following%20table%20sets%20forth%20our%20condensed%20consolidated%20statements%20of%20income%20data" target="_blank" rel="noopener noreferrer">Open Meta’s results and management discussion on SEC EDGAR</a>
+      </template>
+    </section>
+    <section id="research-search" data-view hidden>
+<header class="intro"><h1 tabindex="-1">Research Search</h1><p>Search fictional sample notes by keyword and date, or choose SEC EDGAR for the Apple filing.</p></header>
+<form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Search keywords</span><input type="search" name="keywords" value="Apple" maxlength="160" required></label><label><span class="query-field-label">Start date</span><input type="text" name="start" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-11-02" aria-required="true"></label><label><span class="query-field-label">End date</span><input type="text" name="end" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-01" aria-required="true"></label></div>
+      <details class="query-more"><summary>More Filters</summary><div class="query-fields"><label><span class="query-field-label">Filing section</span><select name="category" disabled><option>All sections</option><option>Revenue</option><option>Income statement</option><option>Gross margin</option></select></label><label><span class="query-field-label">Source</span><select name="source"><option value="Research">Research notes</option><option>SEC EDGAR</option></select></label></div></details>
+      <div class="action-links"><button class="primary" type="submit">Search</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel"><h2>Results</h2><p id="search-count" role="status">3 research excerpts</p>
+        <div id="search-results">
+<article data-source="Research" data-date="2026-11-05" data-terms="apple aapl sales prices">
+<h3>Comparing sales across quarters</h3>
+<p class="search-result-meta">Fictional sample · Apple research exercise · <time datetime="2026-11-05">2026-11-05</time></p>
+<p>Consider two fictional shops. One sold more devices after cutting prices. The other sold fewer at a higher price. Which change explains the larger share of sales growth?</p>
+</article>
+<article data-source="Research" data-date="2026-11-13" data-terms="apple aapl costs operating profit margin">
+<h3>Separating revenue growth from margin changes</h3>
+<p class="search-result-meta">Fictional sample · Apple research exercise · <time datetime="2026-11-13">2026-11-13</time></p>
+<p>In this exercise a retailer sells the same number of phones in both periods. Lower delivery costs increase its margin without changing sales.</p>
+</article>
+<article data-source="Research" data-date="2026-11-20" data-terms="apple aapl services recurring">
+<h3>Checking the reporting period</h3>
+<p class="search-result-meta">Fictional sample · Apple research exercise · <time datetime="2026-11-20">2026-11-20</time></p>
+<p>A mock services business reports a year-to-date figure next to a quarterly total. Check the period heading before using either value in a comparison.</p>
+</article>
+          <article data-source="SEC EDGAR" data-date="2026-11-03" hidden data-category="Revenue" data-terms="apple revenue sales iphone services advertising cloud pro models"><h3>Revenue by Category</h3><p>Higher sales of Pro models drove iPhone growth. Advertising and cloud services contributed to Services growth.</p><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=iPhone%20net%20sales%20increased%20during%202026" target="_blank" rel="noopener noreferrer">SEC Form 10-K · Item 7 · p. 26</a></article>
+          <article data-source="SEC EDGAR" data-date="2026-11-03" hidden data-category="Income statement" data-terms="apple consolidated income statement operating earnings net income tax profit profits"><h3>Consolidated Income Statement</h3><p>Net income increased from USD 112.01 bn to USD 132.18 bn. The statement shows the contribution of operating income, other income, and tax expense.</p><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=CONSOLIDATED%20STATEMENTS%20OF%20OPERATIONS-,(In%20millions" target="_blank" rel="noopener noreferrer">SEC Form 10-K · Item 8 · p. 32</a></article>
+          <article data-source="SEC EDGAR" data-date="2026-11-03" hidden data-category="Gross margin" data-terms="apple gross margin products services mix costs memory tariff refunds"><h3>Gross Margin and Management Discussion</h3><p>Products and Services margins both increased. Apple discussed product and services mix, tariff refunds, and higher costs.</p><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm#:~:text=Products%20and%20Services%20gross%20margin%20and%20gross%20margin%20percentage" target="_blank" rel="noopener noreferrer">SEC Form 10-K · Item 7 · p. 27</a></article>
+        </div>
+        <div id="live-search-results" hidden></div>
+      </section>
+    </section>
+    <section id="financial-data" data-view hidden>
+      <header class="intro"><h1 tabindex="-1">Financial Data</h1><p>Find financial statements by company and report period.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Stock ticker</span><input type="text" name="ticker" value="AAPL" maxlength="24" pattern="[A-Za-z0-9.\^:\/_\-]+" required></label><label><span class="query-field-label">Report period end (optional)</span><input type="text" name="period" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value=""></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Load financial data</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+      <article class="panel content-panel"><h2>Apple Inc. · Consolidated Statements of Operations</h2>
+      <div class="case-table"><table><caption>USD millions except per-share amounts</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr></thead><tbody><tr><th scope="row">Products net sales</th><td>307,003</td><td>355,533</td></tr><tr><th scope="row">Services net sales</th><td>109,158</td><td>123,301</td></tr><tr><th scope="row">Total net sales</th><td>416,161</td><td>478,834</td></tr><tr><th scope="row">Gross profit</th><td>195,201</td><td>233,602</td></tr><tr><th scope="row">Operating income</th><td>133,050</td><td>158,063</td></tr><tr><th scope="row">Net income</th><td>112,010</td><td>132,175</td></tr><tr><th scope="row">Diluted EPS (USD per share)</th><td>7.46</td><td>8.98</td></tr></tbody></table></div>
+      <p>FY2026 ended September 26, 2026. Form 10-K filed November 3, 2026.</p>
+      <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">SEC EDGAR · Apple Form 10-K, Item 8</a></article>
+      </div>
+    </section>
+    <section id="market-brief" data-view hidden>
+<header class="intro"><h1 tabindex="-1">Market Brief</h1><p>Select a section of the fictional daily briefing.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Release date</span><input type="text" name="date" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-02" aria-required="true"></label><label><span class="query-field-label">Frequency</span><select name="frequency"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><label><span class="query-field-label">Section</span><select name="section"><option value="">All sections</option><option value="macro">Macroeconomics</option><option value="market">Markets</option><option value="industry">Industries</option></select></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Load brief</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+<article class="panel content-panel">
+<h2>Market brief</h2>
+<p>Fictional sample · December 2, 2026 · Daily edition</p>
+<section data-sample-section="macro"><h3>Macroeconomics</h3><p>Households in the fictional port of Fern Bay bought fewer appliances and spent more on repairs.</p></section>
+<section data-sample-section="market"><h3>Markets</h3><p>The port’s transport index edged higher as delivery times shortened.</p></section>
+<section data-sample-section="industry"><h3>Industries</h3><p>Local shippers reported more inbound orders for repair parts. Retailers cut orders for finished goods.</p></section>
+</article>
+      </div>
+    </section>
+    <section id="trending-topics" data-view hidden>
+<header class="intro"><h1 tabindex="-1">Trending Topics</h1><p>Compare the subjects covered in the sample research notes.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">End date</span><input type="text" name="date" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-02" aria-required="true"></label><label><span class="query-field-label">Lookback</span><select name="window"><option value="week">7 days</option><option value="24h">24 hours</option><option value="halfmonth">15 days</option><option value="month">30 days</option></select></label><label><span class="query-field-label">Topic type</span><select name="category"><option value="">All topics</option><option value="company">Company</option><option value="sector">Sector</option><option value="macro_factor">Macro factor</option></select></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Apply</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+<article class="panel content-panel">
+<h2>Trending topics · 7 days</h2>
+<div class="case-table"><table>
+<caption>Fictional sample · December 2, 2026</caption>
+<thead><tr><th scope="col">Topic</th><th scope="col">Type</th><th scope="col">Prominence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fern Bay Freight</th><td>Company</td><td>8</td></tr>
+<tr><th scope="row">Appliance repair</th><td>Sector</td><td>6</td></tr>
+<tr><th scope="row">Household spending</th><td>Macro factor</td><td>4</td></tr>
+</tbody>
+</table></div>
+</article>
+      </div>
+    </section>
+    <section id="liquidity-screen" data-view hidden>
+<header class="intro"><h1 tabindex="-1">Liquidity Screen</h1><p>Explore a sample of stocks ranked by recent average turnover.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Trading date</span><input type="text" name="date" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-02" aria-required="true"></label><label><span class="query-field-label">Strategy</span><select name="strategy"><option value="inflow">Trend inflow</option><option value="outflow">Trend outflow</option></select></label><label><span class="query-field-label">Pool</span><select name="view"><option value="current">Current constituents</option><option value="new">New entrants</option></select></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Run screen</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+<article class="panel content-panel">
+<h2>Trend inflow · Current constituents</h2>
+<div class="case-table"><table>
+<caption>Fictional sample · December 2, 2026</caption>
+<thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col">Board</th><th scope="col">Close (CNY)</th><th scope="col">Reported change (%)</th><th scope="col">5-day average turnover</th><th scope="col">Research coverage (15 days)</th></tr></thead>
+<tbody>
+<tr><th scope="row">SMP01</th><td>Fern Bay Freight</td><td>Main Board</td><td>34.75</td><td>1.2</td><td>CNY 91 million</td><td>8</td></tr>
+<tr><th scope="row">SMP02</th><td>Flax Hill Tools</td><td>ChiNext</td><td>22.40</td><td>0.8</td><td>CNY 56 million</td><td>6</td></tr>
+<tr><th scope="row">SMP03</th><td>Elm Gate Parts</td><td>STAR Market</td><td>13.85</td><td>0.3</td><td>CNY 37 million</td><td>3</td></tr>
+</tbody>
+</table></div>
+</article>
+      </div>
+    </section>
+    <section id="etf-flow-monitor" data-view hidden>
+<header class="intro"><h1 tabindex="-1">ETF Flow Monitor</h1><p>Fictional sample · Explore the 20-fund basket on December 1 or November 30, 2026.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Session</span><input type="text" name="session" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-01" aria-required="true"></label><label><span class="query-field-label">Comparison session (optional)</span><input type="text" name="comparison" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value=""></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Load session</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <section class="panel content-panel">
+<h2>Session Summary</h2><p>All ETF tickers, index levels and trading data are simulated.</p>
+<p id="etf-chart-source" role="status">Loading sample charts…</p>
+        <p id="etf-archive-comparison" hidden></p>
+        <dl class="definitions"><div><dt>Turnover</dt><dd>The traded value on the exchange, summed across the basket.</dd></div><div><dt>Net subscriptions</dt><dd>The value of fund creations less redemptions in the primary market.</dd></div><div><dt>Flow signal</dt><dd>A day qualifies when basket net subscriptions exceed CNY 10 billion.</dd></div></dl>
+<details class="etf-basket"><summary>View 20 fictional sample tickers</summary><ul><li>DEMO01</li><li>DEMO02</li><li>DEMO03</li><li>DEMO04</li><li>DEMO05</li><li>DEMO06</li><li>DEMO07</li><li>DEMO08</li><li>DEMO09</li><li>DEMO10</li><li>DEMO11</li><li>DEMO12</li><li>DEMO13</li><li>DEMO14</li><li>DEMO15</li><li>DEMO16</li><li>DEMO17</li><li>DEMO18</li><li>DEMO19</li><li>DEMO20</li></ul></details>
+      </section>
+<article class="panel content-panel">
+<h2>Fund shares · Fictional sample</h2>
+<p>December 1, 2026 · Two examples from the sample basket</p>
+<div class="case-table"><table><thead><tr><th scope="col">Ticker</th><th scope="col">Fund</th><th scope="col">Shares outstanding (million)</th></tr></thead>
+<tbody><tr><th scope="row">DEMO01</th><td>Fern Bay Broad Index</td><td>115</td></tr>
+<tr><th scope="row">DEMO02</th><td>Elm Gate Growth</td><td>72</td></tr></tbody></table></div>
+<div id="etf-comparison" hidden>
+<h3>November 30, 2026 comparison</h3>
+<p>DEMO01 rose from 110 to 115 million shares. DEMO02 fell from 75 to 72 million.</p>
+</div>
+</article>
+      <section class="etf-chart-group"><h2>How does trading activity develop during the session?</h2><div class="etf-grid">
+        <article class="panel content-panel"><h3>Minute Turnover &amp; Sample Index</h3><p>China Standard Time · One-minute basket turnover (CNY bn) and Sample Index level (index points).</p><div class="chart-empty" data-etf-plot="0">Loading sample…</div></article>
+        <article class="panel content-panel"><h3>Cumulative Turnover</h3><p>China Standard Time · Cumulative basket turnover (CNY bn) versus the mean at the same minute over the preceding 20 sessions.</p><div class="chart-empty" data-etf-plot="1">Loading sample…</div></article>
+      </div></section>
+      <section class="etf-chart-group"><h2>What happens on high-inflow days?</h2><div class="etf-grid">
+        <article class="panel content-panel"><h3>Daily Turnover</h3><p>Basket traded value per trading session (CNY bn).</p><div class="chart-empty" data-etf-plot="2">Loading sample…</div></article>
+        <article class="panel content-panel"><h3>Daily Net Subscriptions</h3><p>Primary-market creation value less redemption value per trading session (CNY bn).</p><div class="chart-empty" data-etf-plot="3">Loading sample…</div></article>
+      </div></section>
+    </section>
+    <section id="watchlist-scan" data-view hidden>
+      <header class="intro"><h1 tabindex="-1">Watchlist Scan</h1><p>Scan for updates by security and publication date.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">Company or ticker</span><input type="text" name="ticker" value="SMP01" maxlength="40" required></label><label><span class="query-field-label">Scan date</span><input type="text" name="date" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-01" aria-required="true"></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Run scan</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+<article class="panel content-panel">
+<h2>Fern Bay Freight (SMP01)</h2>
+<p>Fictional sample · December 1, 2026</p>
+<ul><li>The company added an evening service to the north terminal.</li>
+<li>Management plans to test a second route if demand persists through winter.</li></ul>
+</article>
+      </div>
+    </section>
+    <section id="new-mentions" data-view hidden>
+      <header class="intro"><h1 tabindex="-1">New Mentions</h1><p>Identify mainland China equities mentioned on the selected date that were absent from the preceding window.</p></header>
+      <form class="panel content-panel query-form" aria-label="Query filters">
+      <h2>Query filters</h2><div class="query-fields"><label><span class="query-field-label">End date</span><input type="text" name="date" data-iso-date placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" spellcheck="false" value="2026-12-02" aria-required="true"></label><label><span class="query-field-label">Lookback</span><select name="window"><option value="30">30 days</option><option value="7">7 days</option><option value="15">15 days</option></select></label></div>
+
+      <div class="action-links"><button class="primary" type="submit">Apply</button></div>
+      <p class="query-status" role="status"></p>
+    </form>
+      <section class="panel content-panel dashboard-result" data-dashboard-result hidden aria-label="Query results"></section>
+      <div data-dashboard-snapshot>
+<article class="panel content-panel">
+<h2>Newly mentioned stocks · 30 days</h2>
+<div class="case-table"><table>
+<caption>Fictional sample · December 2, 2026</caption>
+<thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col">Board</th><th scope="col">Mentions</th></tr></thead>
+<tbody>
+<tr><th scope="row">SMP04</th><td>Green Rock Textiles</td><td>Main Board</td><td>4</td></tr>
+<tr><th scope="row">SMP05</th><td>East Concourse Rail</td><td>Main Board</td><td>3</td></tr>
+<tr><th scope="row">SMP06</th><td>Pine Ridge Glass</td><td>ChiNext</td><td>1</td></tr>
+</tbody>
+</table></div>
+</article>
+      </div>
+    </section>
+    <section id="research" data-view class="studies" aria-labelledby="research-title" hidden>
+      <header class="study-intro">
+        <p class="study-kicker">Research &amp; Evaluation &middot; Pre-registered &middot; Blind-tested</p>
+        <h1 id="research-title" tabindex="-1">When can a financial AI agent's <em>numbers be trusted?</em></h1>
+        <p>An agent can take the wrong figure from a filing, compute correctly from it, and write an answer that looks right. Two pre-registered experiments on sealed test sets measure which verifiers catch these propagated errors, at what cost, and whether a small model can learn to read the evidence.</p>
+        <dl class="pitch-metrics pitch-metrics-4 study-facts">
+          <div><dt>Primary test set</dt><dd><strong>448</strong><span>Claims from 38 companies: 264 propagated errors, 184 correct</span></dd></div>
+          <div><dt>Cross-document track</dt><dd><strong>839</strong><span>Scenarios from 26 US and 4 China A-share companies</span></dd></div>
+          <div><dt>Learned verifier test</dt><dd><strong>765</strong><span>Blind claim pairs from 87 companies</span></dd></div>
+          <div><dt>Total cost</dt><dd><strong>US$14</strong><span>In API calls, plus about 8 T4 GPU-hours</span></dd></div>
+        </dl>
+      </header>
+
+      <article class="study-feature" aria-labelledby="e1-study">
+        <section class="study-review">
+          <p class="study-label">Experiment 1 &middot; Verification methods</p>
+          <h2 id="e1-study">Who catches a correct calculation on the wrong input?</h2>
+          <p>Each claim states only its final answer. Every error here was propagated: the wrong year or line item was used, and the answer recomputed from it.</p>
+          <div class="study-svg-wrap"><svg class="study-svg" viewBox="0 0 640 372" role="img" aria-labelledby="e1-chart-title e1-chart-desc">
+            <title id="e1-chart-title">Errors released against correct claims released, by method</title>
+            <desc id="e1-chart-desc">The deterministic verifier released 0 percent of errors and 46.2 percent of correct claims. The LLM judge released 3.8 percent of errors and 88.6 percent of correct claims; the judge with a checklist 5.3 and 88.6 percent; the cascade 4.5 and 87.5 percent.</desc>
+            <g stroke="#e3e8f0" stroke-width="1">
+              <line x1="64" x2="600" y1="300" y2="300" stroke="#b8c3d3"/>
+              <line x1="64" x2="600" y1="213.3" y2="213.3"/>
+              <line x1="64" x2="600" y1="126.7" y2="126.7"/>
+              <line x1="64" x2="600" y1="40" y2="40"/>
+            </g>
+            <g fill="#51607a" font-size="13" text-anchor="end">
+              <text x="54" y="304">0%</text><text x="54" y="217.3">2%</text><text x="54" y="130.7">4%</text><text x="54" y="44">6%</text>
+            </g>
+            <g fill="#51607a" font-size="13" text-anchor="middle">
+              <text x="64" y="322">40%</text><text x="242.7" y="322">60%</text><text x="421.3" y="322">80%</text><text x="600" y="322">100%</text>
+            </g>
+            <text x="0" y="20" fill="#51607a" font-size="13.5">Errors released (lower is safer)</text>
+            <text x="600" y="352" fill="#51607a" font-size="13.5" text-anchor="end">Correct claims released (higher is broader) →</text>
+            <circle cx="600" cy="300" r="8" fill="none" stroke="#8796ab" stroke-dasharray="3 2"/>
+            <text x="588" y="284" fill="#51607a" font-size="12" text-anchor="end">Ideal</text>
+            <g fill="#8a9ab1">
+              <circle cx="498.1" cy="70.3" r="7"/><circle cx="488.3" cy="102.8" r="7"/><circle cx="498.1" cy="135.8" r="7"/>
+            </g>
+            <g fill="#0e1b2c" font-size="14" text-anchor="end">
+              <text x="482" y="74.5">M4 judge + checklist · 5.3%, 88.6%</text>
+              <text x="472" y="107">M7 cascade · 4.5%, 87.5%</text>
+              <text x="482" y="140">M3 LLM judge · 3.8%, 88.6%</text>
+            </g>
+            <circle cx="119.4" cy="300" r="8" fill="#1d4ed8"/>
+            <text x="132" y="284" fill="#1d4ed8" font-size="14" font-weight="600">M5 deterministic verifier · 0.0%, 46.2%</text>
+          </svg></div>
+          <p class="study-finding">No method is both safe and broad. The verifier’s zero comes from refusing to guess: of the 19 distinct errors that M3 or M4 released, it rejected 2 and declined to verify 17.</p>
+        </section>
+        <aside class="study-example" aria-label="What changed the outcome">
+          <h3>One sentence closes the leak</h3>
+          <p>The same 264 errors, shown again with one sentence naming the figure the claim used.</p>
+          <dl class="study-ledger">
+            <div><dt>M3 · answer only</dt><dd>10 / 264</dd></div>
+            <div class="study-key"><dt>M3 · figure named</dt><dd>0 / 264</dd></div>
+            <div><dt>M4 · answer only</dt><dd>14 / 264</dd></div>
+            <div class="study-key"><dt>M4 · figure named</dt><dd>0 / 264</dd></div>
+          </dl>
+          <p class="study-caption">Errors released by each LLM judge</p>
+          <h3>Half the cost</h3>
+          <p>The cascade runs the verifier first and sends only the cases it cannot settle to an LLM judge.</p>
+          <dl class="study-ledger">
+            <div class="study-key"><dt>Token saving</dt><dd>49.2%</dd></div>
+            <div><dt>95% CI</dt><dd>34.5% – 62.4%</dd></div>
+            <div><dt>Correct claims released</dt><dd>87.5%</dd></div>
+          </dl>
+        </aside>
+      </article>
+      <details class="study-notes">
+        <summary>Pre-registered hypotheses and protocol <span>H1–H3</span></summary>
+        <div class="case-table study-table"><table>
+          <caption>Paired differences in percentage points, 95% company-clustered bootstrap intervals (1,000 resamples)</caption>
+          <thead><tr><th scope="col">Hypothesis</th><th scope="col">Result</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">H1 · The verifier releases fewer errors than M3 and M4</th><td>vs M3 −3.79 [−8.96, 0.00] · vs M4 −5.30 [−9.56, −1.52]</td><td>Not supported</td></tr>
+            <tr><th scope="row">H2 · M3 and M4 release more correct claims than the verifier</th><td>+42.39 [+30.58, +56.04] · +42.39 [+31.58, +55.10]</td><td>Supported</td></tr>
+            <tr><th scope="row">H3 · The cascade saves tokens with non-inferior coverage (margin −5 pp)</th><td>Saving 49.2% · correct −1.09 [−5.26, +2.22] · errors −0.76 [−2.15, 0.00]</td><td>Not supported</td></tr>
+          </tbody>
+        </table></div>
+        <p>H1 held against M4 and missed against M3 because M3’s 10 released errors came from three companies, so some bootstrap resamples drew none of them. H3 missed its margin by 0.26 points. Hypotheses, thresholds, prompts and the cascade rule were committed before the test sets were unsealed. The primary sample was enlarged for statistical power before any test call was made.</p>
+        <p>Methods: M3 is an LLM judge (GPT-6.1-Terra, temperature 0); M4 adds a six-item checklist; M5 is FundaAgent’s deterministic verifier, adapted to recompute from the question, citation, headers, periods and units; M7 is the cascade. Only a SUPPORTED verdict releases a claim. Data: FinQA official test split (Chen et al., 2021), 823 screened questions.</p>
+      </details>
+
+      <article class="study-block" aria-labelledby="graph-study">
+        <p class="study-label">Cross-document verification</p>
+        <h2 id="graph-study">Can a program verify claims that span two filings?</h2>
+        <p class="study-description">A single-quarter figure often comes from two filings, such as full-year revenue minus nine-month revenue. The Evidence Graph binds each figure to its document and period, rebuilds the single-period value and recomputes the formula. It matched the LLM judges without a single model call.</p>
+        <div class="study-recovery">
+          <section>
+            <h3>Errors released <small>of 633</small></h3>
+            <p>Missing inputs, wrong periods, wrong arithmetic and wrong scope</p>
+            <div class="recovery-bars graph-bars">
+              <div class="graph-lead"><span>Evidence Graph</span><i aria-hidden="true" style="--score:0/633"></i><b>0</b></div>
+              <div><span>M3 LLM judge</span><i aria-hidden="true" style="--score:0/633"></i><b>0</b></div>
+              <div><span>M4 judge + checklist</span><i aria-hidden="true" style="--score:0/633"></i><b>0</b></div>
+              <div class="graph-warn"><span>Single-document verifier</span><i aria-hidden="true" style="--score:182/633"></i><b>182</b></div>
+            </div>
+            <p>Without source binding, the verifier let through 166 of 205 period errors and all 16 scope errors.</p>
+          </section>
+          <section>
+            <h3>Correct claims released <small>of 206</small></h3>
+            <p>Questions from 26 US and 4 China A-share companies</p>
+            <div class="recovery-bars graph-bars">
+              <div class="graph-lead"><span>Evidence Graph</span><i aria-hidden="true" style="--score:206/206"></i><b>206</b></div>
+              <div><span>M3 LLM judge</span><i aria-hidden="true" style="--score:205/206"></i><b>205</b></div>
+              <div><span>M4 judge + checklist</span><i aria-hidden="true" style="--score:203/206"></i><b>203</b></div>
+              <div><span>Single-document verifier</span><i aria-hidden="true" style="--score:167/206"></i><b>167</b></div>
+            </div>
+            <p>The test included 39 fourth-quarter net-margin questions, a four-input formula absent from development. General rules written before the freeze solved them.</p>
+          </section>
+        </div>
+      </article>
+
+      <article class="study-block" aria-labelledby="noise-study">
+        <p class="study-label">Benchmark audit</p>
+        <h2 id="noise-study">When the judge is right and the benchmark is wrong</h2>
+        <p class="study-description">When an LLM judge explicitly rejected a FinQA answer labelled correct, the dataset was usually the one in error. Each audited item was recomputed from the original table and filing text.</p>
+        <dl class="pitch-metrics study-audit">
+          <div><dt>Explicitly rejected “correct” answers</dt><dd><strong>7 of 11</strong><span>Were FinQA label errors</span></dd></div>
+          <div><dt>Label errors by sample</dt><dd><strong>30% vs 3%</strong><span>Judge-rejected controls (9 of 30) against a random sample (1 of 30)</span></dd></div>
+          <div><dt>Estimated overall rate</dt><dd><strong>4.6%</strong><span>Of 655 development controls, 95% CI 1.4–11.6%</span></dd></div>
+        </dl>
+        <p class="study-finding">Test labels were never corrected after the fact; every result on this page uses the original labels.</p>
+      </article>
+
+      <article class="study-feature study-feature-ml" aria-labelledby="e2-study">
+        <section class="study-review">
+          <p class="study-label">Experiment 2 &middot; Fine-tuned verifier</p>
+          <h2 id="e2-study">Can a small model learn to read the evidence?</h2>
+          <p>DeBERTa-v3-base, fine-tuned on 18,210 generated claims and trained with three seeds. Each test claim was scored twice: with its true evidence and with evidence from another company.</p>
+          <div class="study-svg-wrap"><svg class="study-svg" viewBox="0 0 640 296" role="img" aria-labelledby="e2-chart-title e2-chart-desc">
+            <title id="e2-chart-title">Gain in pairwise ranking accuracy from true evidence, by error type</title>
+            <desc id="e2-chart-desc">Wrong-row citation plus 19.9 points, 95 percent interval 16.7 to 22.9. Metric plus 4.4, interval 0.0 to 10.5. Period plus 2.8, interval minus 5.6 to 10.9. Period and Metric combined plus 3.7, interval minus 1.6 to 8.6. All 765 pairs plus 14.3.</desc>
+            <line x1="325" x2="325" y1="44" y2="252" stroke="#b8c3d3"/>
+            <text x="325" y="276" fill="#51607a" font-size="13" text-anchor="middle">0 = no gain</text>
+            <line x1="461" x2="461" y1="44" y2="252" stroke="#8796ab" stroke-dasharray="4 3"/>
+            <text x="467" y="38" fill="#51607a" font-size="13">All 765 pairs: +14.3</text>
+            <g font-size="15" fill="#0e1b2c">
+              <text x="0" y="84">Wrong-row citation</text><text x="0" y="134">Metric, answer only</text><text x="0" y="184">Period, answer only</text><text x="0" y="234">Period + Metric</text>
+            </g>
+            <g font-size="13" fill="#51607a">
+              <text x="0" y="102">501 pairs · +19.9 [16.7, 22.9]</text><text x="0" y="152">143 pairs · +4.4 [0.0, 10.5]</text><text x="0" y="202">121 pairs · +2.8 [−5.6, 10.9]</text><text x="0" y="252">264 pairs · +3.7 [−1.6, 8.6]</text>
+            </g>
+            <line x1="483.7" x2="542.6" y1="80" y2="80" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="514.3" cy="80" r="7" fill="#1d4ed8"/>
+            <g stroke="#9aa8bd" stroke-width="2.5"><line x1="325" x2="424.7" y1="130" y2="130"/><line x1="272.2" x2="428.2" y1="180" y2="180"/><line x1="310.3" x2="407.1" y1="230" y2="230"/></g>
+            <g fill="#8a9ab1"><circle cx="367.1" cy="130" r="7"/><circle cx="351.1" cy="180" r="7"/><circle cx="359.8" cy="230" r="7"/></g>
+          </svg></div>
+          <p class="study-finding">The model learned to judge whether a cited row is relevant to the question. On answer-only Period and Metric errors the gain is not yet significant: tracing which year or line item fed a calculation is the next research step.</p>
+        </section>
+        <aside class="study-example" aria-label="How the model was tested">
+          <h3>A shortcut, caught first</h3>
+          <p>The first model scored 72.5%, barely above always predicting “error”, and did as well with no evidence at all. A claim-only test, the analogue of hypothesis-only baselines in NLI, exposed surface cues such as extra digits.</p>
+          <h3>A gate, then a blind test</h3>
+          <p>A pre-registered gate required true evidence to beat mismatched evidence by 5 points. After a six-setting search the model passed with +13.1, and three seeds were frozen before the test inputs arrived.</p>
+          <dl class="study-ledger">
+            <div class="study-key"><dt>Three-seed average</dt><dd>+14.3 pp</dd></div>
+            <div><dt>95% CI</dt><dd>+12.1 – +16.5</dd></div>
+            <div><dt>Seeds 2417 · 2418 · 2419</dt><dd>+20.0 · +22.6 · +0.3</dd></div>
+          </dl>
+          <h3>Not a row-ID trick</h3>
+          <p>On the 302 pairs where a row-number heuristic cannot decide, true evidence still added 29.8 points [25.6, 33.3].</p>
+        </aside>
+      </article>
+      <details class="study-notes">
+        <summary>Model, data and limits <span>DeBERTa-v3-base · 3 seeds</span></summary>
+        <p>Input: question, claim, cited row IDs and evidence rows, cropped to 512 tokens with cited rows kept. Training: 18,210 claims from FinQA’s training split (Chen et al., 2021); 2,258 validation claims in 20 company groups; Kaggle T4 GPUs. Adding TAT-QA (Zhu et al., 2021) lowered FinQA validation accuracy by 3.1 points, so the final model used FinQA alone. Metric: pairwise ranking accuracy, the share of pairs in which the correct claim scores above its matched error.</p>
+        <p>As a stand-alone release gate the model is not yet safe: on the 1,450 test records shared with Experiment 1 it released 41.7% of errors, against about 3% for the LLM judges. It runs in about 0.4 seconds per claim on a laptop CPU, which suits it to a first-pass router. One of three seeds did not learn to use evidence; all three were kept and averaged as registered.</p>
+      </details>
+
+      <header class="study-intro study-intro-earlier">
+        <p class="study-kicker">Earlier prototype studies</p>
+        <h2>Can a valid citation hide a <em>wrong answer?</em></h2>
+        <p>These small offline studies came first, and their gaps shaped the experiments above. In the first, eight of nine errors slipped past a source check. Financial review caught all nine, but it also rejected a valid calculation.</p>
+      </header>
+
+      <article class="study-feature" aria-labelledby="review-study">
+        <section class="study-review">
+          <p class="study-label">Evidence verification</p>
+          <h2 id="review-study">What did each check catch?</h2>
+          <p>Each row tests the same nine deliberate errors and ten valid claims. Each square represents one error.</p>
+          <div class="study-matrix" role="group" aria-label="Errors caught out of nine and valid claims rejected out of ten">
+            <div class="matrix-heading"><span>Review</span><span>Errors caught</span><span>False rejections</span></div>
+            <div><strong>No claim check</strong><span class="study-score"><span class="study-squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0/9</b></span><b>0/10</b></div>
+            <div><strong>Source only</strong><span class="study-score"><span class="study-squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="caught"></i><i></i><i></i><i></i><i></i></span><b>1/9</b></span><b>0/10</b></div>
+            <div><strong>Full review</strong><span class="study-score"><span class="study-squares" aria-hidden="true"><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i></span><b>9/9</b></span><b class="study-warn">1/10</b></div>
+          </div>
+          <div class="study-legend"><span>Detected</span><span>Missed</span></div>
+          <p class="study-finding">The source check caught one altered excerpt. The other eight errors involved genuine sources that did not support the claims.</p>
+        </section>
+        <aside class="study-example" aria-label="Fictional samples illustrating the verification study" data-study-switch>
+          <div class="study-choices" role="group" aria-label="Select a review example">
+            <button type="button" aria-pressed="true" aria-controls="study-period">Period error</button>
+            <button type="button" aria-pressed="false" aria-controls="study-valid">False rejection</button>
+          </div>
+          <div aria-live="polite">
+            <div id="study-period">
+              <h3>Right table, wrong quarter</h3>
+              <p>The claim used nine months of revenue for a single quarter. Both figures came from the same filing.</p>
+              <dl class="study-ledger">
+<div><dt>Jan–Sep revenue</dt><dd>450</dd></div>
+<div class="study-key"><dt>Q3 revenue</dt><dd>160</dd></div>
+              </dl>
+<p class="study-caption">Fictional sample · CNY millions</p>
+              <p class="study-verdict"><strong>Correctly blocked.</strong> The source was genuine. The period in the claim did not match the column heading.</p>
+            </div>
+            <div id="study-valid" hidden>
+              <h3>A correct calculation rejected</h3>
+              <p>Subtracting first-quarter revenue from the first half gives second-quarter revenue.</p>
+              <dl class="study-ledger">
+<div><dt>First half</dt><dd>290</dd></div>
+<div><dt>Less Q1</dt><dd>− 135</dd></div>
+<div class="study-key"><dt>Q2 revenue</dt><dd>155</dd></div>
+              </dl>
+<p class="study-caption">Fictional sample · CNY millions</p>
+              <p class="study-verdict"><strong>Wrongly blocked.</strong> The reviewer required a directly reported figure and could not verify a calculation across two sources.</p>
+            </div>
+          </div>
+        </aside>
+      </article>
+      <details class="study-notes">
+        <summary>Review protocol and limitations <span>F018 / F019</span></summary>
+        <p>The offline replay used nine injected faults, ten paired valid controls and one unchanged repeat. Some controls reused the same claim. The full check compared the metric, value, period, unit and reporting scope with the source. No injected error reached the final reports under full review.</p>
+        <p>Blocking a claim and explaining why are separate tests. The reviewer assigned the right status in 17 of 20 cases. Besides the false rejection, it classified two cases of insufficient evidence as contradictions. This replay tested the review and reporting code without new retrieval or model calls.</p>
+      </details>
+
+      <article class="study-block" aria-labelledby="retrieval-study">
+        <p class="study-label">Retrieval &amp; context</p>
+        <h2 id="retrieval-study">What changes when the model sees five passages instead of three?</h2>
+        <p class="study-description">Across 128 model responses to 16 filing questions, CE + Financial led with three passages. With five, RRF and CE-Struct tied for the most correct, well-supported answers.</p>
+        <section class="study-chart" data-study-switch aria-label="Retrieval results">
+          <div class="study-chart-head">
+            <div class="study-choices" role="group" aria-label="Choose a retrieval metric">
+              <button type="button" aria-pressed="true" aria-controls="study-answers">Supported answers</button>
+              <button type="button" aria-pressed="false" aria-controls="study-coverage">Evidence coverage</button>
+              <button type="button" aria-pressed="false" aria-controls="study-abstain">Abstentions</button>
+            </div>
+            <div class="study-legend study-series"><span>Top 3</span><span>Top 5</span></div>
+          </div>
+          <div aria-live="polite">
+            <div id="study-answers">
+              <p>The answer was correct and its citations supported the calculation or reported value.</p>
+              <div class="study-bars">
+                <div><strong>RRF</strong><span class="study-pair"><span style="--count:10"><b aria-label="Top 3, 10 out of 16">10/16</b></span><span style="--count:14"><b aria-label="Top 5, 14 out of 16">14/16</b></span></span></div>
+                <div><strong>CE-Struct</strong><span class="study-pair"><span style="--count:10"><b aria-label="Top 3, 10 out of 16">10/16</b></span><span style="--count:14"><b aria-label="Top 5, 14 out of 16">14/16</b></span></span></div>
+                <div><strong>SFTA</strong><span class="study-pair"><span style="--count:9"><b aria-label="Top 3, 9 out of 16">9/16</b></span><span style="--count:12"><b aria-label="Top 5, 12 out of 16">12/16</b></span></span></div>
+                <div><strong>CE + Financial</strong><span class="study-pair"><span style="--count:11"><b aria-label="Top 3, 11 out of 16">11/16</b></span><span style="--count:12"><b aria-label="Top 5, 12 out of 16">12/16</b></span></span></div>
+              </div>
+            </div>
+            <div id="study-coverage" hidden>
+              <p>The retrieved passages contained a complete set of evidence listed in the scoring guide.</p>
+              <div class="study-bars">
+                <div><strong>RRF</strong><span class="study-pair"><span style="--count:11"><b aria-label="Top 3, 11 out of 16">11/16</b></span><span style="--count:14"><b aria-label="Top 5, 14 out of 16">14/16</b></span></span></div>
+                <div><strong>CE-Struct</strong><span class="study-pair"><span style="--count:10"><b aria-label="Top 3, 10 out of 16">10/16</b></span><span style="--count:15"><b aria-label="Top 5, 15 out of 16">15/16</b></span></span></div>
+                <div><strong>SFTA</strong><span class="study-pair"><span style="--count:9"><b aria-label="Top 3, 9 out of 16">9/16</b></span><span style="--count:12"><b aria-label="Top 5, 12 out of 16">12/16</b></span></span></div>
+                <div><strong>CE + Financial</strong><span class="study-pair"><span style="--count:11"><b aria-label="Top 3, 11 out of 16">11/16</b></span><span style="--count:12"><b aria-label="Top 5, 12 out of 16">12/16</b></span></span></div>
+              </div>
+            </div>
+            <div id="study-abstain" hidden>
+              <p>The model declined to answer. This can be appropriate when the evidence is incomplete.</p>
+              <div class="study-bars">
+                <div><strong>RRF</strong><span class="study-pair"><span style="--count:5"><b aria-label="Top 3, 5 out of 16">5/16</b></span><span style="--count:2"><b aria-label="Top 5, 2 out of 16">2/16</b></span></span></div>
+                <div><strong>CE-Struct</strong><span class="study-pair"><span style="--count:6"><b aria-label="Top 3, 6 out of 16">6/16</b></span><span style="--count:2"><b aria-label="Top 5, 2 out of 16">2/16</b></span></span></div>
+                <div><strong>SFTA</strong><span class="study-pair"><span style="--count:7"><b aria-label="Top 3, 7 out of 16">7/16</b></span><span style="--count:4"><b aria-label="Top 5, 4 out of 16">4/16</b></span></span></div>
+                <div><strong>CE + Financial</strong><span class="study-pair"><span style="--count:5"><b aria-label="Top 3, 5 out of 16">5/16</b></span><span style="--count:4"><b aria-label="Top 5, 4 out of 16">4/16</b></span></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="study-header-test" data-study-switch aria-labelledby="header-question">
+          <div>
+<p class="study-label">Table layout · Fictional sample values</p>
+            <h3 id="header-question">Which two figures belong to the parent company?</h3>
+            <p>We kept the same five passages in the same order. Restoring the table headings let the model distinguish parent-company profit from group profit. This one additional answer raised the CE-Struct score from <strong>14 to 15 out of 16</strong>.</p>
+          </div>
+          <div class="study-sheet">
+            <div class="study-choices" role="group" aria-label="Compare the original and restored table">
+              <button type="button" aria-pressed="true" aria-controls="study-row">Original row</button>
+              <button type="button" aria-pressed="false" aria-controls="study-header">With headers</button>
+            </div>
+            <div aria-live="polite">
+              <div id="study-row">
+                <p class="sheet-unit">Net profit · Unit missing</p>
+                <div class="sheet-grid"><span><small>Column 1</small>185</span><span><small>Column 2</small>154</span><span><small>Column 3</small>38</span><span><small>Column 4</small>62</span></div>
+                <p><strong>Abstained.</strong> The row alone did not identify the periods, units or reporting scope.</p>
+              </div>
+              <div id="study-header" hidden>
+                <p class="sheet-unit">Net profit · January–September · CNY thousands</p>
+                <div class="sheet-grid"><span><small>Group 2025</small>185</span><span><small>Group 2024</small>154</span><span class="sheet-parent"><small>Parent 2025</small>38</span><span class="sheet-parent"><small>Parent 2024</small>62</span></div>
+<p><strong>Sample calculation.</strong> Parent-company net profit fell by 24 thousand yuan (38 − 62).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <details class="study-notes">
+          <summary>Retrieval methods and scoring <span>16 questions · 128 generations</span></summary>
+          <p>Each question had the same 50 candidates across methods. Four rankers at four cutoffs (1, 3, 5 and 12) produced 256 offline evaluations. At cutoffs 3 and 5 we generated one answer per condition using the same model and prompt. The 16 historical questions included five lookups and eleven calculations. The generation inputs came from public filings.</p>
+          <p>RRF combines keyword and vector rankings. CE-Struct scores passages with a structure-aware cross-encoder. SFTA aligns financial facts with the requested metric, period and scope. CE + Financial combines cross-encoder ranking with financial alignment.</p>
+          <p>Scoring used a fixed list of accepted derivations. It omitted a valid calculation for one RRF Top 3 answer. Accepting it would change that score from 10 to 11 out of 16. The chart retains the original score.</p>
+          <p>The separate header test added verified headings to six questions. CE-Struct rose from 14 to 15 supported answers out of 16, with 5,131 additional input tokens across the set. Only N03 improved. Another question still lacked a required figure. The example adapts the net profit row from Midea Group’s Q3 2025 report, page 8.</p>
+        </details>
+      </article>
+
+      <details class="study-more">
+        <summary>More prototype studies <span>Evidence recovery &middot; F022 / F024</span></summary>
+      <article class="study-block" aria-labelledby="recovery-study">
+        <p class="study-label">Evidence recovery</p>
+        <h2 id="recovery-study">Does finding more evidence fix the final report?</h2>
+        <p class="study-description">A targeted search recovered one extra claim in a controlled replay. That advantage disappeared when the model had to generate a new answer.</p>
+        <div class="study-recovery">
+          <section>
+            <h3>Fixed claims <small>F022</small></h3>
+            <p>Correct claims admitted after reviewing incomplete evidence</p>
+            <div class="recovery-bars">
+              <div><span>No recovery</span><i aria-hidden="true" style="--score:0/6"></i><b>0/6</b></div>
+              <div><span>Fixed window</span><i aria-hidden="true" style="--score:3/6"></i><b>3/6</b></div>
+              <div><span>Targeted search</span><i aria-hidden="true" style="--score:4/6"></i><b>4/6</b></div>
+            </div>
+            <p>One summary on page 1 omitted the reporting scope. The targeted search found the consolidated statement on page 8.</p>
+          </section>
+          <section>
+            <h3>Generated answers <small>F024</small></h3>
+            <p>Reports meeting every acceptance criterion</p>
+            <div class="recovery-bars">
+              <div><span>No review</span><i aria-hidden="true" style="--score:6/12"></i><b>6/12</b></div>
+              <div><span>Review only</span><i aria-hidden="true" style="--score:5/12"></i><b>5/12</b></div>
+              <div><span>Fixed window</span><i aria-hidden="true" style="--score:8/12"></i><b>8/12</b></div>
+              <div><span>Targeted search</span><i aria-hidden="true" style="--score:7/12"></i><b>7/12</b></div>
+            </div>
+            <p>Both searches supplied identical evidence. One generated quote exceeded the 300-character limit, accounting for the difference.</p>
+          </section>
+        </div>
+        <details class="study-notes">
+          <summary>How the two studies differ <span>F022 / F024</span></summary>
+          <p>F022 used six correct claims from three companies with key context removed. The reviewer could look at nearby pages or search the same filing for the missing context. It could not change the claim. The chart shows only the missing-context cases.</p>
+          <p>F024 reused the six facts with complete and incomplete evidence, giving 12 paired scenarios. A report passed if it included a correct, supported target claim and no incorrect or unsupported claim. Recovery ran only on the six eligible cases. The studies have different outcomes and denominators, so their counts cannot be pooled.</p>
+        </details>
+      </article>
+      </details>
+      <footer class="study-end">
+        <p>These small, offline studies describe earlier research prototypes. They do not measure the accuracy of live Workbench searches.</p>
+        <a href="#system-architecture">Explore the system architecture</a>
+      </footer>
+    </section>
+    <section id="system-architecture" data-view class="architecture" lang="en" aria-labelledby="architecture-title" hidden>
+        <header class="intro">
+          <h1 id="architecture-title" tabindex="-1">System Architecture</h1>
+          <p>Three layers of the system, from a company research request to the evidence returned by the Private Research Knowledge Base, and how the public site serves the result.</p>
+        </header>
+
+        <ol class="arch-layers" aria-label="Where each part runs">
+          <li><span class="arch-tag arch-tag-local">Local</span><strong>Research workflow</strong><span>Runs in the author’s Windows workbench. It prepares the verified cases that this site publishes.</span></li>
+          <li><span class="arch-tag arch-tag-retrieval">Retrieval</span><strong>Private Research Knowledge Base</strong><span>A retrieval server reached over MCP. It returns passages with their sources.</span></li>
+          <li><span class="arch-tag arch-tag-live">Live</span><strong>Public site</strong><span>What a visitor reaches at fundaagent.com. It runs live queries and shows the published cases.</span></li>
+        </ol>
+
+        <figure class="panel architecture-figure" aria-labelledby="funda-architecture-title">
+          <figcaption>
+            <span class="arch-tag arch-tag-local">Local</span>
+            <h2 id="funda-architecture-title">FundaAgent Architecture</h2>
+            <p>The end-to-end research workflow in the local Windows workbench.</p>
+          </figcaption>
+
+          <div class="architecture-columns">
+            <section class="architecture-column architecture-linked" aria-labelledby="funda-sources-title">
+              <h3 id="funda-sources-title">Evidence Sources</h3>
+              <div class="architecture-node architecture-index-search">
+                <h4>SEC EDGAR</h4>
+                <p>Public company filings, including Forms 10-K and 10-Q, XBRL financial statements, and management discussion.</p>
+              </div>
+              <div class="architecture-node architecture-index-graph">
+                <h4>Private Research Knowledge Base</h4>
+                <p>Research excerpts and market commentary are accessed via the Model Context Protocol (MCP).</p>
+              </div>
+              <div class="architecture-node architecture-provider">
+<h4>Market data provider</h4>
+                <p>Structured financial and market data, including ETF turnover, index levels, and primary-market flows.</p>
+              </div>
+            </section>
+
+            <section class="architecture-column architecture-workflow architecture-linked" aria-labelledby="funda-workflow-title">
+              <h3 id="funda-workflow-title">Research Workflow</h3>
+              <ol class="architecture-sequence">
+                <li><h4>Scope the request</h4><p>Validate the ticker and report period. Resolve the issuer and match the filing.</p></li>
+                <li><h4>Retrieve and align evidence</h4><p>Fetch the SEC filing and financial records in parallel. Match comparable periods and currency, then retrieve management commentary and related research.</p></li>
+                <li><h4>Calculate the changes</h4><p>Compare revenue and net income year over year. Compute gross margin and its change in basis points.</p></li>
+                <li><h4>Link findings to evidence</h4><p>Attach the original filing facts or management passage to each supported finding. Show gaps when evidence is missing.</p></li>
+              </ol>
+            </section>
+
+            <section class="architecture-column" aria-labelledby="funda-output-title">
+              <h3 id="funda-output-title">Cited Research Output</h3>
+              <div class="architecture-node architecture-output architecture-example">
+                <p class="architecture-case-label">Apple · FY2026</p>
+                <h4>Revenue rose 15.1% year over year</h4>
+                <p class="architecture-case-value">USD 478.83 bn</p>
+                <p>Consolidated net sales · Form 10-K</p>
+                <a class="secondary architecture-evidence" href="#research-overview">Open the Apple case</a>
+              </div>
+              <p class="architecture-output-note">Research Overview saves the cited case and supporting results by ticker and report period.</p>
+            </section>
+          </div>
+        </figure>
+
+        <figure class="panel architecture-figure bridge-architecture" aria-labelledby="bridge-architecture-title">
+          <figcaption>
+            <span class="arch-tag arch-tag-retrieval">Retrieval</span>
+            <h2 id="bridge-architecture-title">Private Research Knowledge Base Architecture</h2>
+            <p>Retrieval flow from document chunks to evidence. Accessed via the Model Context Protocol (MCP).</p>
+          </figcaption>
+
+          <section class="architecture-lane" aria-labelledby="architecture-build-title">
+            <h3 id="architecture-build-title">Offline indexing</h3>
+            <ol class="architecture-track architecture-track-two">
+              <li class="architecture-node architecture-linked">
+                <h4>Parse documents</h4>
+                <p>Read native text and apply layout-aware OCR to scanned pages.</p>
+              </li>
+              <li class="architecture-node architecture-core">
+                <h4>Shared document chunks</h4>
+                <p>Split by section or layout. Keep source, date and parent context.</p>
+              </li>
+            </ol>
+            <div class="bridge-branches" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bridge-indexes" aria-label="Indexes and context built from the same chunks">
+              <div class="architecture-node architecture-index-search">
+                <h4>Search indexes</h4>
+                <p>Elasticsearch keywords and BGE vectors</p>
+              </div>
+              <div class="architecture-node architecture-index-graph">
+                <h4>GraphRAG</h4>
+                <p>Entity links across documents</p>
+              </div>
+              <div class="architecture-node architecture-index-tree">
+                <h4>RAPTOR</h4>
+                <p>Summary tree and source passages</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="architecture-lane" aria-labelledby="bridge-online-title" aria-description="Search indexes feed hybrid retrieval. GraphRAG and RAPTOR add optional evidence before reranking.">
+            <div class="bridge-feeds">
+              <h3 id="bridge-online-title" class="bridge-online-title">Online retrieval through MCP</h3>
+              <div class="bridge-search-feed" aria-hidden="true"></div>
+              <div class="bridge-context-feed" aria-hidden="true"><span>Optional context</span><i></i></div>
+            </div>
+            <ol class="architecture-track bridge-query">
+              <li class="architecture-node architecture-linked">
+                <h4>Hybrid retrieval</h4>
+                <p>Apply query filters and search both indexes in parallel.</p>
+              </li>
+              <li class="architecture-node architecture-linked">
+                <h4>Rerank evidence</h4>
+                <p>Add context when relevant, then score and select passages with BGE Reranker v2.</p>
+              </li>
+              <li class="architecture-node architecture-output">
+                <h4>Return evidence</h4>
+                <p>Send passages with available source references to FundaAgent.</p>
+              </li>
+            </ol>
+          </section>
+        </figure>
+
+        <figure class="panel architecture-figure" aria-labelledby="site-architecture-title">
+          <figcaption>
+            <span class="arch-tag arch-tag-live">Live</span>
+            <h2 id="site-architecture-title">Public Site Architecture</h2>
+            <p>The path of a query from a visitor’s browser. One Worker serves the pages and is the only component that holds credentials.</p>
+          </figcaption>
+          <ol class="architecture-track arch-track-four">
+            <li class="architecture-node architecture-linked">
+              <h4>Browser</h4>
+              <p>A single-page app with hash routing. Charts are drawn in the browser as SVG.</p>
+            </li>
+            <li class="architecture-node architecture-linked">
+              <h4>Cloudflare Worker</h4>
+              <p>Serves pages and JSON. Checks the request origin, content type, and an 8 KiB body limit.</p>
+            </li>
+            <li class="architecture-node architecture-linked">
+              <h4>Query mapping</h4>
+              <p>Each view maps to one whitelisted knowledge-base tool. Responses are reduced to the fields the page displays.</p>
+            </li>
+            <li class="architecture-node architecture-output">
+              <h4>Translation</h4>
+              <p>Chinese passages are translated to English. Figures, dates, and units are protected by placeholders and checked afterwards.</p>
+            </li>
+          </ol>
+          <p class="architecture-note arch-note">SEC EDGAR links open the original filing directly in the visitor’s browser.</p>
+        </figure>
+
+        <section class="panel content-panel arch-decisions" aria-labelledby="arch-decisions-title">
+          <h2 id="arch-decisions-title">Design Decisions</h2>
+          <div class="case-table"><table>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No language model inside the knowledge base server</th><td>Passages are selected by retrieval algorithms alone, so results are reproducible and the calling agent can choose its own model.</td></tr>
+              <tr><th scope="row">Hybrid retrieval before reranking</th><td>Keyword search catches exact tickers and terms. Vector search catches paraphrases. Reranking then trades recall for precision.</td></tr>
+              <tr><th scope="row">Credentials stay in the Worker</th><td>The browser never receives the knowledge-base key. Requests are validated and size-limited before any upstream call.</td></tr>
+              <tr><th scope="row">Numbers are protected during translation</th><td>Figures, dates, and units are replaced with placeholders before translation and verified when restored.</td></tr>
+              <tr><th scope="row">Verified cases ship as snapshots</th><td>A conclusion shown with a citation has been checked by hand against the filing. Live query results are labelled as live.</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </section>
+  </main>
+  <footer class="site-footer">
+    <p class="site-footer-brand"><strong>FundaAgent</strong> · Equity Research Workbench. An AI-powered agent for fundamental research, technical analysis, and market monitoring.</p>
+    <p>Private Research Knowledge Base · Created by Zheqi Xu</p>
+    <p>© 2026 Zheqi Xu. Research demonstration only. Nothing on this site is investment advice.</p>
+<p>This edition includes SEC filing examples and published research results. Research notes and market data use fictional samples.</p>
+  </footer>
+</div>
+</div>
+</body>
+</html>
